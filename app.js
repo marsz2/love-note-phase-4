@@ -1,9 +1,9 @@
 /* ==========================================================
-   STEP: PASTE YOUR SUPABASE DETAILS HERE  V5
+   STEP: PASTE YOUR SUPABASE DETAILS HERE  Phase 4 V1 4.1  
    Supabase dashboard > Project Settings > API
    ========================================================== */
-const SUPABASE_URL='https://axapmaoabwpschphchtk.supabase.co/';  // <-- Project URL
-const SUPABASE_ANON_KEY='sb_publishable_TUSrj0A3_A4KRMpGiPxvWA_oBmrrySY';             // <-- anon / public key (NOT service_role!)
+const SUPABASE_URL='https://qzlflfnopytakxzeizrn.supabase.co/';  // <-- Project URL
+const SUPABASE_ANON_KEY='sb_publishable_FOllDGs1A1SbdQDm3rlI5g_mnqTb54X';             // <-- anon / public key (NOT service_role!)
 const BUCKET='media';                                       // storage bucket name (created by supabase.sql)
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 /* ========================================================== */
