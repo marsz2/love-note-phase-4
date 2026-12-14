@@ -1,5 +1,5 @@
 /* ==========================================================
-   STEP: PASTE YOUR SUPABASE DETAILS HERE  Phase 4 V1 4.1  
+   STEP: PASTE YOUR SUPABASE DETAILS HERE  Phase 4 V1 4.2
    Supabase dashboard > Project Settings > API
    ========================================================== */
 const SUPABASE_URL='https://qzlflfnopytakxzeizrn.supabase.co/';  // <-- Project URL
@@ -64,18 +64,20 @@ function tick(){const t=new Date(D.date+'T00:00:00+05:30')-Date.now();const v=t<
  document.querySelectorAll('[data-c]').forEach(e=>{const k='dhms'.indexOf(e.dataset.c);e.textContent=Math.max(0,Math.round(v[k]+off[k]*(1-ez)))});
  document.querySelectorAll('.hint').forEach(e=>{if(t<=0&&e.textContent.startsWith('until'))e.textContent='Happy Anniversary! 🎉❤️'})}
 setInterval(tick,50);
-window.openV=(i,j)=>{const v=$('viewer');v.innerHTML=D.months[i].items.map(it=>`<div class="rl">${it.type==='video'?`<video src="${it.url}" class="q${it.rot||0}" style="--r:${it.rot||0}deg" loop playsinline controls></video>`:`<img src="${it.url}">`}</div>`).join('');history.pushState({k:'v'},'');v.classList.add('on');$('x').style.display='block';v.scrollTop=j*innerHeight;
+window.openV=(i,j)=>{const v=$('viewer');v.innerHTML=D.months[i].items.map(it=>`<div class="rl">${it.type==='video'?`<video src="${it.url}" class="q${it.rot||0}" style="--r:${it.rot||0}deg" muted loop playsinline controls></video>`:`<img src="${it.url}">`}</div>`).join('');v.querySelectorAll('video').forEach(lockMute);if(D.music&&$('mus').textContent==='🔊')$('au').play().catch(()=>{});history.pushState({k:'v'},'');v.classList.add('on');$('x').style.display='block';v.scrollTop=j*innerHeight;
  const io=new IntersectionObserver(es=>es.forEach(e=>{const vd=e.target.querySelector('video');if(vd)e.isIntersecting?vd.play().catch(()=>{}):vd.pause()}),{threshold:.7});v.querySelectorAll('.rl').forEach(r=>io.observe(r))};
 window.closeV=(pop)=>{if(pop!==true&&history.state&&history.state.k==='v'){history.back();return}$('viewer').classList.remove('on');$('viewer').innerHTML='';$('x').style.display='none'};
 window.playMovie=()=>{if(!D.movie)return alert('The movie is not uploaded yet 🎬');const m=$('movie'),v=$('mv');m.classList.remove('end');
  $('cri').innerHTML=D.credits.replace(/\[BOY\]/g,D.boy).replace(/\[GIRL\]/g,D.girl).split('\n').filter(Boolean).map(l=>{const[a,b]=l.split('|');return`<b>${a}</b><span>${b||''}</span>`}).join('');
- $('cri').style.animation='none';void $('cri').offsetWidth;$('cri').style.animation='';m.classList.add('on');history.pushState({k:'mv'},'');$('au').pause();$('mus').style.display='none';v.muted=false;v.volume=1;v.controls=true;v.src=D.movie;v.play().catch(()=>{});v.onplay=()=>m.classList.remove('end');v.onended=()=>m.classList.add('end')};
+ $('cri').style.animation='none';void $('cri').offsetWidth;$('cri').style.animation='';m.classList.add('on');history.pushState({k:'mv'},'');$('au').pause();$('mus').style.display='none';v.muted=false;v.volume=1;v.onplaying=()=>$('au').pause();v.controls=true;v.src=D.movie;v.play().catch(()=>{});v.onplay=()=>m.classList.remove('end');v.onended=()=>m.classList.add('end')};
 window.stopMovie=(pop)=>{if(pop!==true&&history.state&&history.state.k==='mv'){history.back();return}$('mv').pause();$('mv').removeAttribute('src');$('movie').classList.remove('on','end');if(D.music){$('mus').style.display='block';if($('mus').textContent==='🔊')$('au').play().catch(()=>{})}};
 /* back button closes viewer / movie / note instead of leaving the site */
 window.closeModal=(pop)=>{if(pop!==true&&history.state&&history.state.k==='m'){history.back();return}$('modal').classList.remove('on')};
 window.addEventListener('popstate',()=>{const on=id=>$(id).classList.contains('on');if(on('viewer'))closeV(true);else if(on('movie'))stopMovie(true);else if(on('modal'))closeModal(true);else if(on('home'))show('prof')});
 /* thumbnails play when visible */
-let vio;function watchVideos(){vio&&vio.disconnect();vio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.5});document.querySelectorAll('.card video,.sl video').forEach(v=>{v.muted=true;vio.observe(v)})}
+/* month videos are always silent: the admin's background music plays instead */
+function lockMute(x){x.muted=true;x.onvolumechange=()=>{if(!x.muted)x.muted=true}}
+let vio;function watchVideos(){vio&&vio.disconnect();vio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.5});document.querySelectorAll('.card video,.sl video').forEach(v=>{lockMute(v);vio.observe(v)})}
 /* month rows: endless loop, one thumbnail every 3 seconds (first item reappears right after the last) */
 function initRails(){let added=0;document.querySelectorAll('.rail[data-loop]').forEach(r=>{if(r.dataset.sw||!r.clientWidth)return;const c=[...r.children];if(c.length<2)return;
  const st=c[0].offsetWidth+10,sw=st*c.length,n=Math.ceil((st+r.clientWidth)/sw);for(let k=0;k<n;k++)c.forEach(x=>r.appendChild(x.cloneNode(true)));r.dataset.sw=sw;r.dataset.st=st;added=1});if(added)watchVideos()}
